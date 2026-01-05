@@ -1,0 +1,252 @@
+.page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 16px;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.box {
+  height: 160px;
+  background: #020617;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  background: #020617;
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+}
+
+.stats {
+  background: #0f172a;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+/* 📱 Small screens */
+@media (max-width: 480px) {
+  .box {
+    height: 130px;
+  }
+
+  canvas {
+    height: 300px;
+  }
+}
+
+.footer {
+  margin-top: 32px;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* ============================= */
+/* CONTROLS – Temperature, Gas, Compare */
+/* ============================= */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Control Card */
+.card {
+  background: linear-gradient(180deg, #020617, #0f172a);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* Section Labels */
+.card label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+/* Slider */
+.card input[type="range"] {
+  width: 100%;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+/* ============================= */
+/* GAS TYPE BUTTONS */
+/* ============================= */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.buttons button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.buttons button:hover {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+/* Active gas (optional JS class) */
+.buttons button.active {
+  background: #38bdf8;
+  color: #020617;
+  border-color: #38bdf8;
+}
+
+/* ============================= */
+/* COMPARE TEMPERATURE */
+/* ============================= */
+
+.card input[type="checkbox"] {
+  margin-right: 6px;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Comparison slider spacing */
+.card label + input[type="range"] {
+  margin-top: 6px;
+}
+
+/* ============================= */
+/* MOBILE OPTIMIZATION */
+/* ============================= */
+
+@media (max-width: 480px) {
+  .card {
+    padding: 14px;
+  }
+
+  .buttons button {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+}
+/* ============================= */
+/* HEADER + LOGO */
+/* ============================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* Logo circle */
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  color: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  user-select: none;
+}
+
+/* Heading */
+.header h1 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  text-align: center;
+  margin: 0;
+}
+
+/* Mobile tweak */
+@media (max-width: 480px) {
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+.particle {
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #22d3ee, #0284c7);
+  border-radius: 50%;
+  position: absolute;
+  will-change: transform;
+}
+.particle.small {
+  width: 4px;
+  height: 4px;
+}
+.particle.large {
+  width: 8px;
+  height: 8px;
+}
+.particle.fast {
+  background: radial-gradient(circle, #facc15, #eab308);
+}
+
+.particle.slow {
+  background: radial-gradient(circle, #34d399, #10b981);
+}
+.particle.medium {
+  background: radial-gradient(circle, #22d3ee, #0284c7);
+}
+.particle.collided {
+  box-shadow: 0 0 8px 2px rgba(248, 113, 113, 0.8);
+}
+
+.particle.collided.fast {
+  box-shadow: 0 0 8px 2px rgba(234, 179, 8, 0.8);
+}
+.particle.collided.slow {
+  box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.8);
+}
+.particle.collided.medium {
+  box-shadow: 0 0 8px 2px rgba(2, 132, 199, 0.8);
+}
+
